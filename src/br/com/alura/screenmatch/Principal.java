@@ -1,4 +1,8 @@
+package br.com.alura.screenmatch;
+
 import br.com.alura.screenmatch.calculos.CalculadoraDeTempo;
+import br.com.alura.screenmatch.calculos.FiltroRecomendacao;
+import br.com.alura.screenmatch.modelos.Episodio;
 import br.com.alura.screenmatch.modelos.Filme;
 import br.com.alura.screenmatch.modelos.Serie;
 
@@ -90,7 +94,18 @@ public class Principal {
         calculadora.inclui(filme01);
         calculadora.inclui(filme02);
         calculadora.inclui(serie01);
-        System.out.println("\nTempo para maratonar titulos: " + calculadora.getTempoTotal());
+        System.out.println("\nTempo para maratonar titulos: " + calculadora.getTempoTotal() + "\n");
+
+        FiltroRecomendacao filtro = new FiltroRecomendacao();
+        System.out.println("O filme: " + filme01.getNome());
+        filtro.filtra(filme01);
+
+        Episodio episodio = new Episodio();
+        episodio.setNumero(1);
+        episodio.setSerie(serie01);
+        episodio.setTotalVisualizacoes(300);
+        System.out.println("A série: " + serie01.getNome());
+        filtro.filtra(episodio);
 
         leitura.close();
     }

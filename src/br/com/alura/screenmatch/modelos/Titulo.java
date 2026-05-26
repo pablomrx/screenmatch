@@ -46,12 +46,16 @@ public class Titulo {
 
     public void exibeFichaTecnica() {
         System.out.println("\n----- Ficha Técnica -----");
-        System.out.println("Nome do título: " + nome);
+        System.out.println("Nome " + getTipo() + ": " + nome);
         System.out.println("Ano de lançamento: " + anoDeLancamento);
         System.out.println("Incluído no plano: " + (incluidoNoPlano ? "Sim" : "Não"));
         System.out.printf("Média das avaliações:  %.2f\n", obterMedia());
         System.out.println("Total de avaliações: " + totalDeAvaliacoes);
         System.out.println("Duração em minutos: " + getDuracaoEmMinutos());
+    }
+
+    public String getTipo() {
+        return "título";
     }
 
     public void avalia(double nota) {

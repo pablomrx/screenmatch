@@ -18,7 +18,7 @@ public class CalculadoraDeTempo {
     } */
 
     public void inclui(Titulo titulo) {
-        System.out.println("\nadicionando duração em minutos de " + titulo.getNome());
+        System.out.println("adicionando duração em minutos de " + titulo.getNome());
         this.tempoTotal += titulo.getDuracaoEmMinutos();
     }
 }

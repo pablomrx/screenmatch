@@ -34,6 +34,11 @@ public class Serie extends Titulo {
         return minutosPorEpisodio;
     }
 
+    @Override
+    public String getTipo() {
+        return "da série";
+    }
+
     public void setMinutosPorEpisodio(int minutosPorEpisodio) {
         this.minutosPorEpisodio = minutosPorEpisodio;
     }
