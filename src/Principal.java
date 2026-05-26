@@ -1,4 +1,6 @@
+import br.com.alura.screenmatch.calculos.CalculadoraDeTempo;
 import br.com.alura.screenmatch.modelos.Filme;
+import br.com.alura.screenmatch.modelos.Serie;
 
 import java.util.Scanner;
 
@@ -65,6 +67,30 @@ public class Principal {
         filme03.avalia(nota);
 
         filme03.exibeFichaTecnica();
+
+        // Serie 1
+        Serie serie01 = new Serie();
+        serie01.setNome("Lost");
+        serie01.setAnoDeLancamento(2004);
+        serie01.setIncluidoNoPlano(true);
+
+        serie01.avalia(7.4);
+        serie01.avalia(2.9);
+        serie01.avalia(6.8);
+        serie01.obterMedia();
+
+        serie01.setTemporadas(6);
+        serie01.setEpisodiosPorTemporada(20);
+        serie01.setMinutosPorEpisodio(43);
+
+        serie01.exibeFichaTecnica();
+
+        // calcular tempo de titulos
+        CalculadoraDeTempo calculadora = new CalculadoraDeTempo();
+        calculadora.inclui(filme01);
+        calculadora.inclui(filme02);
+        calculadora.inclui(serie01);
+        System.out.println("\nTempo para maratonar titulos: " + calculadora.getTempoTotal());
 
         leitura.close();
     }
